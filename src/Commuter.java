@@ -1,12 +1,51 @@
 public class Commuter {
+    private String name;
+    private int age;
+    private double balance;
 
-    // TODO: поля (имя, возраст, номер карты, баланс)
+    public Commuter(String name, int age, double balance) {
+        this.name = name;
+        this.age = age;
+        this.balance = balance;
+    }
 
-    // TODO: конструкторы
+    public String getName() {
+        return name;
+    }
 
-    // TODO: геттеры и сеттеры
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    // TODO: методы (пополнить баланс, оплатить проезд)
+    public int getAge() {
+        return age;
+    }
 
-    // TODO: toString()
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
+    public void topUp(double amount) {
+        balance = balance + amount;
+    }
+
+    public boolean pay(double price) {
+        if (balance >= price) {
+            balance = balance - price;
+            return true;
+        }
+        return false;
+    }
+
+    public String toString() {
+        return "Commuter " + name + ", age " + age + ", balance " + balance + " tg";
+    }
 }

@@ -1,12 +1,61 @@
 public class Bus {
+    private String busNumber;
+    private String route;
+    private int capacity;
+    private int passengers;
 
-    // TODO: поля (номер автобуса, маршрут, вместимость, пассажиры, цена проезда)
+    public Bus(String busNumber, String route, int capacity) {
+        this.busNumber = busNumber;
+        this.route = route;
+        this.capacity = capacity;
+        this.passengers = 0;
+    }
 
-    // TODO: конструкторы
+    public String getBusNumber() {
+        return busNumber;
+    }
 
-    // TODO: геттеры и сеттеры
+    public void setBusNumber(String busNumber) {
+        this.busNumber = busNumber;
+    }
 
-    // TODO: методы (посадить пассажира, высадить, проверить, полный ли автобус)
+    public String getRoute() {
+        return route;
+    }
 
-    // TODO: toString()
+    public void setRoute(String route) {
+        this.route = route;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+
+    public int getPassengers() {
+        return passengers;
+    }
+
+    public void setPassengers(int passengers) {
+        this.passengers = passengers;
+    }
+
+    public boolean isFull() {
+        return passengers >= capacity;
+    }
+
+    public void addPassenger() {
+        if (isFull()) {
+            System.out.println("Bus " + busNumber + " is full");
+        } else {
+            passengers++;
+        }
+    }
+
+    public String toString() {
+        return "Bus " + busNumber + " (" + route + "), passengers: " + passengers + "/" + capacity;
+    }
 }
