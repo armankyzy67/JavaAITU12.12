@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Commuter {
     private String name;
     private int age;
@@ -22,19 +24,19 @@ public class Commuter {
     }
 
     public void setAge(int age) {
-        this.age = age;
+        if (age > 0) {
+            this.age = age;
+        }
     }
 
     public double getBalance() {
         return balance;
     }
 
-    public void setBalance(double balance) {
-        this.balance = balance;
-    }
-
     public void topUp(double amount) {
-        balance = balance + amount;
+        if (amount > 0) {
+            balance = balance + amount;
+        }
     }
 
     public boolean pay(double price) {
@@ -45,7 +47,21 @@ public class Commuter {
         return false;
     }
 
+    @Override
     public String toString() {
         return "Commuter " + name + ", age " + age + ", balance " + balance + " tg";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Commuter other = (Commuter) o;
+        return age == other.age && name.equals(other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, age);
     }
 }

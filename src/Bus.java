@@ -1,61 +1,31 @@
-public class Bus {
-    private String busNumber;
-    private String route;
-    private int capacity;
-    private int passengers;
+public class Bus extends Vehicle {
+    private boolean hasWifi;
 
-    public Bus(String busNumber, String route, int capacity) {
-        this.busNumber = busNumber;
-        this.route = route;
-        this.capacity = capacity;
-        this.passengers = 0;
+    public Bus(String number, String route, int capacity, boolean hasWifi) {
+        super(number, route, capacity);
+        this.hasWifi = hasWifi;
     }
 
-    public String getBusNumber() {
-        return busNumber;
+    public boolean isHasWifi() {
+        return hasWifi;
     }
 
-    public void setBusNumber(String busNumber) {
-        this.busNumber = busNumber;
+    public void setHasWifi(boolean hasWifi) {
+        this.hasWifi = hasWifi;
     }
 
-    public String getRoute() {
-        return route;
+    @Override
+    public double getFare() {
+        return 100;
     }
 
-    public void setRoute(String route) {
-        this.route = route;
+    @Override
+    public String getType() {
+        return "Bus";
     }
 
-    public int getCapacity() {
-        return capacity;
-    }
-
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
-    }
-
-    public int getPassengers() {
-        return passengers;
-    }
-
-    public void setPassengers(int passengers) {
-        this.passengers = passengers;
-    }
-
-    public boolean isFull() {
-        return passengers >= capacity;
-    }
-
-    public void addPassenger() {
-        if (isFull()) {
-            System.out.println("Bus " + busNumber + " is full");
-        } else {
-            passengers++;
-        }
-    }
-
+    @Override
     public String toString() {
-        return "Bus " + busNumber + " (" + route + "), passengers: " + passengers + "/" + capacity;
+        return super.toString() + ", wifi: " + (hasWifi ? "yes" : "no");
     }
 }
