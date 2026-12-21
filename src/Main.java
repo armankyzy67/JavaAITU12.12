@@ -1,58 +1,44 @@
-import java.util.ArrayList;
-
 public class Main {
     public static void main(String[] args) {
-        TransportService service = new TransportService("City Transport", "Astana");
+        TransportService service = new TransportService("Astana");
 
-        // polymorphism: Bus and Trolleybus are stored as Vehicle
-        service.addVehicle(new Bus("12", "Center - Airport", 40, true));
-        service.addVehicle(new Bus("21", "AITU - Expo", 2, false));
-        service.addVehicle(new Trolleybus("T3", "Mega - Station", 60, 2));
-        service.addVehicle(new Trolleybus("T7", "Baiterek - Park", 25, 2));
-        service.addVehicle(new Bus("12", "Center - Airport", 40, true)); // duplicate
+        // polymorphism: Bus and Trolleybus are saved as Vehicle
+        Vehicle v1 = new Bus("12", "Center - Airport", 40, true);
+        Vehicle v2 = new Trolleybus("T3", "Mega - Station", 60, 2);
+        Vehicle v3 = new Bus("21", "AITU - Expo", 30, false);
+        Vehicle v4 = new Trolleybus("T7", "Baiterek - Park", 25, 2);
 
-        System.out.println(service);
+        service.add(v1);
+        service.add(v2);
+        service.add(v3);
+        service.add(v4);
+
         System.out.println("All vehicles:");
         service.printAll();
 
-        // searching
-        System.out.println("\nSearch T3: " + service.findByNumber("T3"));
-        System.out.println("Search 99: " + service.findByNumber("99"));
+        System.out.println("\nSearch T3:");
+        System.out.println(service.search("T3"));
 
-        // filtering
-        System.out.println("\nOnly buses:");
-        for (Vehicle v : service.filterByType("Bus")) {
-            System.out.println("  " + v);
-        }
-        System.out.println("Capacity 30 or more:");
-        ArrayList<Vehicle> big = service.filterByMinCapacity(30);
-        for (Vehicle v : big) {
-            System.out.println("  " + v);
-        }
+        System.out.println("\nCapacity 30 or more:");
+        service.printBig(30);
 
-        // sorting
-        service.sortByCapacity();
         System.out.println("\nSorted by capacity:");
+        service.sort();
         service.printAll();
 
-        // rides (fare depends on vehicle type)
+        // polymorphism: getFare() is different for Bus and Trolleybus
         Commuter c1 = new Commuter("Malika", 18, 500);
-        Commuter c2 = new Commuter("Ali", 20, 50);
-        Commuter c3 = new Commuter("Malika", 18, 0);
-        System.out.println();
-        service.ride(c1, "12");
-        service.ride(c1, "T3");
-        service.ride(c2, "21");
-        System.out.println(c1);
-        System.out.println(c2);
+        c1.pay(v1.getFare());
+        c1.pay(v2.getFare());
+        System.out.println("\n" + c1);
 
         // equals and hashCode
-        Vehicle a = new Bus("12", "Center - Airport", 40, true);
-        Vehicle b = service.findByNumber("12");
-        System.out.println("\na == b: " + (a == b));
-        System.out.println("a.equals(b): " + a.equals(b));
-        System.out.println("same hashCode: " + (a.hashCode() == b.hashCode()));
-        System.out.println("c1.equals(c3): " + c1.equals(c3));
-        System.out.println("c1.equals(c2): " + c1.equals(c2));
+        Vehicle v5 = new Bus("12", "Center - Airport", 40, true);
+        System.out.println("\nv1 equals v5: " + v1.equals(v5));
+        System.out.println("v1 equals v2: " + v1.equals(v2));
+        System.out.println("same hashCode: " + (v1.hashCode() == v5.hashCode()));
+
+        Commuter c2 = new Commuter("Malika", 18, 0);
+        System.out.println("c1 equals c2: " + c1.equals(c2));
     }
 }

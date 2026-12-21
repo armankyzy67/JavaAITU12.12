@@ -15,17 +15,12 @@ public class Trolleybus extends Vehicle {
     }
 
     @Override
-    public double getFare() {
+    public int getFare() {
         return 80;
     }
 
     @Override
-    public String getType() {
-        return "Trolleybus";
-    }
-
-    @Override
     public String toString() {
-        return super.toString() + ", wires: " + wires;
+        return "Trolleybus " + super.toString() + ", wires " + wires;
     }
 }

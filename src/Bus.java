@@ -1,31 +1,26 @@
 public class Bus extends Vehicle {
-    private boolean hasWifi;
+    private boolean wifi;
 
-    public Bus(String number, String route, int capacity, boolean hasWifi) {
+    public Bus(String number, String route, int capacity, boolean wifi) {
         super(number, route, capacity);
-        this.hasWifi = hasWifi;
+        this.wifi = wifi;
     }
 
-    public boolean isHasWifi() {
-        return hasWifi;
+    public boolean getWifi() {
+        return wifi;
     }
 
-    public void setHasWifi(boolean hasWifi) {
-        this.hasWifi = hasWifi;
+    public void setWifi(boolean wifi) {
+        this.wifi = wifi;
     }
 
     @Override
-    public double getFare() {
+    public int getFare() {
         return 100;
     }
 
     @Override
-    public String getType() {
-        return "Bus";
-    }
-
-    @Override
     public String toString() {
-        return super.toString() + ", wifi: " + (hasWifi ? "yes" : "no");
+        return "Bus " + super.toString() + ", wifi " + wifi;
     }
 }

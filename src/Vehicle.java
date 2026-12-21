@@ -1,16 +1,13 @@
-import java.util.Objects;
-
+// abstract class - parent of Bus and Trolleybus
 public abstract class Vehicle implements Comparable<Vehicle> {
     private String number;
     private String route;
     private int capacity;
-    private int passengers;
 
     public Vehicle(String number, String route, int capacity) {
         this.number = number;
         this.route = route;
         this.capacity = capacity;
-        this.passengers = 0;
     }
 
     public String getNumber() {
@@ -34,30 +31,13 @@ public abstract class Vehicle implements Comparable<Vehicle> {
     }
 
     public void setCapacity(int capacity) {
-        if (capacity > 0) {
-            this.capacity = capacity;
-        }
+        this.capacity = capacity;
     }
 
-    public int getPassengers() {
-        return passengers;
-    }
+    // each child class has its own price
+    public abstract int getFare();
 
-    public boolean isFull() {
-        return passengers >= capacity;
-    }
-
-    public void addPassenger() {
-        if (!isFull()) {
-            passengers++;
-        }
-    }
-
-    // every type of vehicle has its own fare and type name
-    public abstract double getFare();
-
-    public abstract String getType();
-
+    // for sorting by capacity
     @Override
     public int compareTo(Vehicle other) {
         return this.capacity - other.capacity;
@@ -65,20 +45,20 @@ public abstract class Vehicle implements Comparable<Vehicle> {
 
     @Override
     public String toString() {
-        return getType() + " " + number + " (" + route + "), passengers: "
-                + passengers + "/" + capacity + ", fare: " + getFare() + " tg";
+        return number + " " + route + ", capacity " + capacity + ", fare " + getFare();
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (!(o instanceof Vehicle)) {
+            return false;
+        }
         Vehicle other = (Vehicle) o;
         return number.equals(other.number);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(number);
+        return number.hashCode();
     }
 }
